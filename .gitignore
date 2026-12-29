@@ -1,0 +1,8 @@
+# Keep the review-response LaTeX sources. Review tables, prior letters,
+# literature PDFs, and local drafts stay outside the repository.
+*
+!*/
+!*.tex
+!*.cls
+!LICENSE_reviewresponse.txt
+!.gitignore
