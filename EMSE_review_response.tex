@@ -13,23 +13,335 @@
 
 \title{Beyond Merge Rate: An Empirical Study of Agent-Authored Performance Pull Requests}
 \author{Ziyi Yin \and Haopeng Song \and Shuang Li \and Yanming Yang \and Jinfu Chen \and Derui Zhu \and Jifeng Xuan}
+\affiliation{
+ \affil{1} School of Computer Science, Wuhan University, Wuhan, China\\
+ \affil{2} School of Computer Science \& Key Laboratory of Intelligent Sensing System and Security (Ministry of Education), Wuhan University \& Hubei University, Wuhan, China\\
+ \affil{3} Department of Software Engineering, Rochester Institute of Technology, Rochester, NY, USA
+}
 \journal{Empirical Software Engineering}
 \manuscript{EMSE manuscript}
 \editorname{Editor}
 
+\newcommand{\quotedpaper}[1]{%
+  \begin{changes}
+  \textbf{Start of text quoted from the submitted paper.}\\[0.4em]
+  #1\\[0.4em]
+  \textbf{End of text quoted from the submitted paper.}
+  \end{changes}
+}
+
 \begin{document}
 \maketitle
 
-% Cover letter and point-by-point replies are drafted in
-% explanation_rebattle.md. Copy each Response block into a
-% revcomment / revresponse pair when the letter is typeset.
+\noindent
+Our Responses to the Reviews on\\
+``Beyond Merge Rate: An Empirical Study of Agent-Authored Performance Pull Requests''
 
+\bigskip
+\noindent
+Dear Editor and reviewers,
+
+Thank you very much for reviewing our manuscript and providing helpful and insightful feedback. We have considered every comment. The replies below first clarify the submitted study for the comments that can be answered from the current manuscript and the submitted labels. Comments that ask for a new human check, a new analysis, or a presentation rewrite are answered with the planned revision.
+
+Below, we elaborate on our responses concerning every comment.
+
+We are happy to answer any further questions and look forward to hearing from you.
+
+\bigskip
+\noindent
+Yours sincerely,\\
+Ziyi Yin, Haopeng Song, Shuang Li, Yanming Yang, Jinfu Chen, Derui Zhu, Jifeng Xuan
+
+%% =====================================================================
 \reviewer
 \begin{generalcomment}
-Explanation-type comments that can be answered without changing the submitted manuscript are drafted in explanation\_rebattle.md.
+The reviewer asks us to clarify the contribution, the material-sufficiency labels, the manual procedures, the outcome labels, and the evidence behind the RQ4 recommendations.
 \end{generalcomment}
-\begin{revresponse}[Thank you for the comment.]
-The corresponding replies are in explanation\_rebattle.md.
+\begin{revresponse}[Thank you for the careful reading of the manuscript.]
+We address each comment below. The corpus used in every reply is the submitted set of 1{,}183 terminal agent-authored performance PRs (694 merged, 489 closed, merge rate 58.7\%).
 \end{revresponse}
+
+\begin{revcomment}[breakable]
+The contribution relative to prior work and the specificity of the findings need clarification. The manuscript offers a plausible rationale for studying performance PRs and examines merger identity, review signals, closure mechanisms, and performance evidence. However, prior studies of conventional and agent-authored PRs have also investigated abandonment, missing reviewer engagement, and reasons for nonacceptance. The authors should explain more precisely how their categories and findings extend this work, particularly which insights concern agent-PR workflows generally and which arise from performance-related changes. Because the corpus contains only agent-authored performance PRs, the study cannot establish whether patterns such as self-merging or silent closure differ from those in human-authored performance PRs or other agent-authored changes. An appropriate comparison could help establish that specificity; alternatively, the authors could deepen the performance-specific analysis and frame the conclusions around the observed corpus.
+\end{revcomment}
+\begin{revresponse}[We thank the reviewer for asking us to separate the contribution from earlier PR studies and to keep the conclusions inside the observed corpus.]
+The contribution of this study is an outcome-path account of agent-authored performance PRs. Prior work already shows that many unmerged PRs lack a written reviewer explanation, and that agent-authored PRs can be closed after little human engagement. We use that literature as the starting point and then ask a more specific question: when the PR is an agent-authored performance change, what GitHub path produced the merge or the closure, who accepted a merge, and whether the thread contains material that a reviewer could use to check the performance claim.
+
+The categories extend the earlier work in three ways. First, a closed PR is not treated as a rejection. The closed set is partitioned into real rejection, silent abandonment, other process, and unclear, using signals visible on GitHub. Second, a merge is not treated as independent acceptance. We report self-merges and bound the share of PRs that could have been merged by a human other than the author or delegator. Third, the performance claim is examined through the materials in the PR record. We do not execute the patches, and a merge is not read as evidence that the code became faster.
+
+Some findings describe agent-PR workflows that are also visible in broader agent-PR studies: many merges have no formal review, many closures have no review text, and the human who used or delegated the agent can often merge the PR. Other findings are tied to performance work in this corpus: 24 of the 1{,}183 PRs (2.0\%) provide materials that the model labels as sufficient; numeric performance claims appear more often in closed PRs than in merged PRs (25.2\% versus 13.3\%); and missing evidence is the primary concern in 7.7\% of the 182 closed PRs that carry a recorded review or blocking signal.
+
+The corpus contains agent-authored performance PRs. The conclusions therefore describe this corpus. Opu et al.\ already compared performance PRs with other agent-authored PRs on merge and close rates; our study starts from that identification and then unpacks the path to each outcome inside the performance set. The revised manuscript will state this scope in the contribution and conclusion, and it will keep the findings framed around the observed corpus.
+
+\textbf{Modification in Section:} Introduction and Conclusion, to state the contribution relative to prior PR studies and to keep the conclusions on the observed corpus.
+
+\quotedpaper{The closest study of agent-authored performance work is that of Opu et al.\ (2026). Using PRs from the AIDev dataset, the authors identify 1{,}221 performance-related agent contributions, characterize their optimization topics, and compare their outcomes with those of other agent-authored PRs. They define a PR as rejected when it is closed without being merged, and they report a rejection rate of 36.5\% for performance PRs, compared with 22.7\% for the 32{,}375 other agent-authored PRs in their sample. This comparison shows that performance PRs are closed without a merge more often than other agent PRs. It does not show whether a closure reflects a reviewer's decision or a thread that no one answered, nor whether a merged change was checked against a measurement.
+
+We analyze 1{,}183 agent-authored performance PRs from 418 open-source repositories. We did not execute the patches, and we do not treat a merge as evidence that a change makes the code faster.}
+\end{revresponse}
+
+\begin{revcomment}[breakable]
+The interpretation of the material-sufficiency result needs clarification. Section 4.2 reports that 24 of the 1{,}183 PRs were labeled as providing sufficient materials, 730 as insufficient, and 429 received other values. However, the manuscript does not explain what those other values represent or how the label applies when a performance-related PR does not make an assessable performance claim. Please clarify the possible label values and how such cases were handled. If the intended question is how often performance claims are supported by adequate material, report the result for the PRs where that judgment is applicable. The discussion should also retain the distinction between the model's sufficiency judgments and independently verified evidence.
+\end{revcomment}
+\begin{revresponse}[We thank the reviewer for asking us to unpack the 429 remaining material labels.]
+In the labeling schema used for the submitted study, \texttt{reproducibility} takes four values:
+\begin{itemize}
+\item \texttt{sufficient}: the payload contains checkable before/after measurements, a runnable benchmark or reproduction command, and enough setup for another person to repeat the claim.
+\item \texttt{partial}: some numeric claim, log, or reproduction hint is present, but another person could not repeat the measurement from the payload alone.
+\item \texttt{insufficient}: a performance claim is present, but the payload has no checkable measurement or reproduction material.
+\item \texttt{unknown}: truncation or missing files prevent a fair judgment.
+\end{itemize}
+
+The 429 PRs that Section~4.2 groups as ``other values'' are 235 \texttt{partial} PRs (19.9\%) and 194 \texttt{unknown} PRs (16.4\%). Together with 24 \texttt{sufficient} and 730 \texttt{insufficient}, these four values cover all 1{,}183 PRs.
+
+A performance-related PR can enter the corpus because its title, body, or task type indicates performance work. The materials label then judges the materials visible in the payload. If the payload does not support a fair judgment, the label is \texttt{unknown}. A merge is not treated as evidence of sufficient materials, and an omitted full patch is not treated as proof that materials are missing.
+
+If the question is how often an assessable performance claim is supported by adequate material, the applicable set is the 989 PRs labeled \texttt{sufficient}, \texttt{partial}, or \texttt{insufficient}. Of those 989 PRs, 24 (2.4\%) are labeled sufficient, 235 (23.8\%) partial, and 730 (73.8\%) insufficient. The 194 \texttt{unknown} PRs are left out of that restricted denominator because the payload did not support the judgment. The 2.0\% figure in the submitted paper uses the full corpus as the denominator (24/1{,}183).
+
+These values are model judgments of the PR record. They are not independently verified measurements of the claimed speed-up. The submitted discussion already separates the materials label from executed performance evidence, and we keep that distinction. The revised manuscript will name the four values, report the restricted denominator, and retain that distinction.
+
+\textbf{Modification in Section:} Section~4.2 and the Discussion.
+
+\quotedpaper{Only 24 PRs (2.0\%) carry materials labeled sufficient, compared with 730 (61.7\%) labeled insufficient; the remaining 429 take other values of the field.
+
+Scope. We do not execute the patches or re-measure the claimed speed-ups. The study examines how agent-authored performance PRs are reviewed and resolved on GitHub; whether a claimed speed-up can be reproduced under a profiler is outside its scope.}
+\end{revresponse}
+
+\begin{revcomment}[breakable]
+The model-derived labels are not validated against human judgments. Several main findings rely on labels such as closure mechanism, detection method, primary concern, and material sufficiency. Although two authors annotated 120 PRs for closure mechanism and detection method, they did not compare their annotations with the model outputs. Other consequential labels, including \texttt{fast\_merge}, primary concern, and material sufficiency, were not human-annotated. In RQ3, model labels also help define the reviewed-or-rejected subset, so errors may affect both which PRs enter the analysis and their assigned primary concerns. As the authors acknowledge, the reported human-human agreement is based on only 10 closed PRs for closure mechanism and 20 PRs for code reading; the other detection methods have too few positive cases in the shared set for a meaningful agreement assessment.
+
+This matters because LLM annotation performance can vary across constructs and exhibit systematic disagreement with human judgments, as illustrated in Prompt Quality and Pull Request Outcomes: A Stage-Based Empirical Study of LLM-Assisted Development. The Guidelines for Empirical Studies in Software Engineering involving Large Language Models also recommend validating LLM outputs against human judgment. The authors should assess model-human agreement using the existing annotations, strengthen the human reference where needed, validate other labels central to their conclusions, and examine how disagreements affect the findings.
+\end{revcomment}
+\begin{revresponse}[We thank the reviewer for asking us to validate the model labels against human judgments.]
+The submitted annotation showed that two authors can apply the closure mechanism and the detection-method labels consistently. The revision will compare those existing human annotations with the model labels, and it will add a human check of the labels that carry the main findings, including \texttt{fast\_merge}, primary concern, and material sufficiency. We will then report how disagreements affect the findings, including the reviewed-or-rejected subset used in RQ3.
+
+\textbf{Modification in Section:} Section~3.4, RQ3, and Threats to Validity. The numerical comparison will be added after the human check is complete.
+\end{revresponse}
+
+\begin{revcomment}[breakable]
+The manual labeling procedures are insufficiently described. Section 3.2 states that six PRs were manually analyzed to create the few-shot examples supplied to DeepSeek, but does not explain how the PRs were selected, who labeled them, what decision rules were used, or how the labels were checked. Because these examples guide the labeling of the remaining 1{,}177 PRs, their selection and preparation are important to assessing the pipeline. Section 3.4 describes a separate human annotation exercise, but should also clarify the instructions and evidence available to annotators, whether they were blinded to model outputs, and how ambiguous cases were handled. The authors should document the procedures used to prepare and check the examples and human annotations, including any calibration and disagreement resolution.
+\end{revcomment}
+\begin{revresponse}[We thank the reviewer for asking us to document the two manual procedures.]
+The six few-shot PRs were selected from the corpus to cover both outcomes and more than one agent, and to stay small enough for a complete hand analysis. Four of them are near the corpus center on change size, review count, or comment count: two merged (\texttt{3228424652}, Cursor; \texttt{3074351366}, Devin) and two closed (\texttt{3194284966}, Cursor; \texttt{3145702280}, Copilot). Two further PRs are moderately larger, linked to an issue, and contain substantive review: one merged after a requested change (\texttt{3125029980}, Copilot) and one closed after review (\texttt{3022909076}, Devin). Three much larger PRs were kept for separate hand analysis and were not used as few-shot exemplars. The authors analyzed the six selected PRs by hand and wrote one schema-complete JSON gold file for each. The gold files follow the same field names, nesting, and evidence-citation style required of the later model runs. The six PRs remain in the corpus; the pipeline does not relabel them, and the gold files are their labels. The submitted prompt lists the allowed values. The submitted paper also records that \texttt{fast\_merge} is true in one gold file and false in the other five.
+
+The separate human annotation in Section~3.4 used a stratified sample of 120 PRs drawn from the 1{,}177 model-labeled PRs, with random seed 20260925, 60 merged and 60 closed, and quotas by agent and outcome. Two authors, A and B, annotated the sample. The 20 shared PRs were annotated independently; each author also annotated one individual set of 50 PRs. For each PR, the annotators labeled the closure mechanism, which applies only to closed PRs, and the detection methods, which apply to all PRs. The annotation sheets contain the PR identifier, status, agent, repository, and GitHub URL. They do not contain the model labels. The evidence available to the annotators was the GitHub PR record. Agreement is computed on the shared set. On the 10 closed shared PRs, A and B agreed on the closure mechanism for 9 PRs; the single disagreement was between real rejection and other process. That disagreement was left as a disagreement in the agreement calculation. The submitted paper reports human--human agreement.
+
+The revised manuscript will add this selection, labeling, and annotation procedure to Sections~3.2 and~3.4.
+
+\textbf{Modification in Section:} Section~3.2 and Section~3.4.
+
+\quotedpaper{Step 2: Writing gold analyses. We selected six PRs from the corpus as few-shot exemplars and wrote a system prompt that specifies a fixed JSON schema and an analysis protocol. We then analyzed the six PRs by hand and wrote one gold file for each. Each gold file is a complete JSON object that conforms to the schema. Together, the six files fix the field names, the nesting, the writing style, and the expected level of evidence citation for the later runs. The six PRs are part of the corpus; the pipeline does not analyze them, and their gold files serve as their labels.
+
+The 120 PRs were divided into a shared set of 20 PRs and two individual sets of 50 PRs. A and B annotated the shared set independently, and each annotated one individual set.}
+\end{revresponse}
+
+\begin{revcomment}[breakable]
+The bounded model input may not support all assigned labels. The payload excludes full patches, truncates some text and review-comment diff snippets, and caps file-level records. Although the authors disclose these choices, labels such as optimization layer and inefficiency antipattern concern the code change, while material sufficiency may depend on evidence omitted from the payload. The authors should assess whether the retained information supports these judgments and explain how the model handles insufficient evidence. Comparing a sample against fuller PR records could help assess whether omitted evidence changes the resulting judgments.
+\end{revcomment}
+\begin{revresponse}[We thank the reviewer for asking us to check the bounded payload against fuller PR records.]
+The submitted study already records that full patches are omitted, that long text and review-comment diff snippets are truncated, and that file-level records are capped. The revision will compare a sample of PRs with the fuller GitHub record and report whether the omitted material changes the labels for optimization layer, inefficiency antipattern, and material sufficiency. Where the retained payload cannot support a judgment, the intended label is \texttt{unknown}.
+
+\textbf{Modification in Section:} Section~3.2 and Threats to Validity. The sample comparison will be added after the check is complete.
+\end{revresponse}
+
+\begin{revcomment}[breakable]
+Some outcome labels imply more than the recorded evidence establishes. The paper defines a low-friction merge using the model's \texttt{fast\_merge} label, but the prompt gives no operational definition or threshold for that field. It is therefore unclear what criteria underlie the reported 76.1\% figure or whether the label captures review friction. In addition, RQ3 asks for the ``root causes'' of closure and examines which concerns ``lead to closure,'' although a review concern or blocking signal followed by closure does not necessarily establish why the PR closed. The authors should define and assess the intended low-friction measure, and distinguish explicit evidence of rejection from review signals whose relationship to closure is uncertain.
+\end{revcomment}
+\begin{revresponse}[We thank the reviewer for asking us to state the intended meaning of the low-friction measure and to separate a recorded review concern from a demonstrated cause of closure.]
+In the submitted study, a low-friction merge is a merged PR whose model label \texttt{fast\_merge} is true. The submitted prompt lists the field and does not give a lifetime or comment-count threshold. The 76.1\% figure is the share of the 694 merges for which that submitted label is true (528/694). The paper reports comment counts, formal review, and lifetime separately, so that the model label can be compared with those GitHub measures. The median lifetime of merged PRs is about seven minutes, 398 merges received no comment, and 460 merges received no formal review. Those GitHub measures are consistent with a low-friction path. They are not the definition of the label.
+
+The intended construct is a merge that occurred without a review-driven repair cycle. The operational reading we use for that construct is:
+\begin{itemize}
+\item the PR is merged;
+\item no review has state \texttt{CHANGES\_REQUESTED};
+\item no human blocking objection required a revision before merge;
+\item the merge happened without a revision made to satisfy review.
+\end{itemize}
+Non-blocking comments, bot comments, approvals, and auto-merge may still be present. A closed PR is not a low-friction merge. Lifetime, comment counts, and the word ``fast'' are not used as the decision rule. Instant merge and auto-merge are common instances of the construct, and they are not required.
+
+RQ3 examines the 182 closed PRs that carry a formal review, review text, a blocking flag, or a \texttt{CHANGES\_REQUESTED} review. In that subset, the primary concern is the concern recorded in the review text. An explicit rejection is a closure that follows a blocking review, a \texttt{CHANGES\_REQUESTED} decision, or an explicit technical or design veto. A review concern that appears before closure is a recorded signal. It does not by itself establish that the concern caused the closure. Silent abandonment remains outside this subset, because those closures have no blocking human signal.
+
+The revised manuscript will add the operational definition of \texttt{fast\_merge} and will describe the RQ3 concerns as review concerns recorded with closure.
+
+\textbf{Modification in Section:} Section~1, Section~3, and RQ3.
+
+\quotedpaper{We call a merged PR a low-friction merge when the model label fast merge is true. The system prompt does not give an operational definition of fast merge; the model infers its meaning from the field name and from the six gold exemplars, in which it is true for one PR and false for the other five. A low-friction merge is therefore the model's holistic judgment of the PR rather than a threshold on GitHub measures, and we report it alongside the number of comments, the presence of a formal review, and the lifetime of the PR.
+
+These lifetimes are observations about merged PRs; fast merge is not defined by a lifetime threshold.
+
+RQ3 therefore restricts the analysis to the reviewed-or-rejected subset, i.e., the 182 closed PRs that carry a formal review, review text, a blocking flag, or a CHANGES REQUESTED review. Within this subset, we examine which concerns lead to closure.}
+\end{revresponse}
+
+\begin{revcomment}[breakable]
+The evidence supporting RQ4's recommendations is limited. The authors appropriately acknowledge that their proposed interventions were not evaluated. However, some recommendations extend beyond the observed data. For example, they advise against unrequested optimizations while noting that the dataset does not identify which changes were requested. The proposed path-aware tooling also relies on predicting paths characterized retrospectively. The authors should clarify the evidence behind these recommendations and frame them as hypotheses for evaluation. Figure 10's statement that benchmarks are ``not required'' should distinguish what was observed before merging from what evidence is appropriate to support a performance claim.
+\end{revcomment}
+\begin{revresponse}[We thank the reviewer for asking us to keep the RQ4 recommendations inside the observed contrasts.]
+RQ4 first reports descriptive contrasts between merged and closed PRs. Lifetime separates the two outcomes more strongly than size or evidence, and the paper already states that lifetime is partly a consequence of the outcome. The later recommendations are readings of those contrasts. None of them was evaluated. They are hypotheses for later evaluation.
+
+The fast-path observations are that 528 of the 694 merges are labeled low-friction, 439 merges occur within one hour, and most merges are performed by the author or delegator. From those observations, the paper suggests that the PR description should state what changed, whether a measurement was run, and why the change is safe. The suggestion that agents should not submit unrequested optimizations is marked in the paper as untested, because 82.8\% of the PRs are not linked to an issue and the data do not record which optimizations were requested.
+
+The slow-path observations are that most closures occur more than one hour after creation, and that missing evidence is the primary concern in 14 of the 182 reviewed-or-rejected PRs. From those observations, the paper suggests attaching a before/after table and reproduction steps when a change is expected to undergo in-depth review. The paper also states that the data do not show that evidence raises the merge rate.
+
+Figure~10's statement that benchmarks are not required for every performance PR describes what was observed before many merges: most merged PRs contain no benchmark table, and 528 merges are labeled low-friction. That observation is about the GitHub record of accepted PRs. It is a separate question from the evidence needed to support a performance claim. A claimed speed-up still needs checkable material if a reviewer is to verify it. The submitted discussion already states that a numeric claim is not the same as checkable evidence, and that 24 of the 1{,}183 PRs provide materials labeled sufficient.
+
+The revised manuscript will frame the RQ4 recommendations as hypotheses and will rewrite the Figure~10 takeaway so that the observed merge record is separated from the evidence needed to support a performance claim.
+
+\textbf{Modification in Section:} RQ4, Figure~10, and the Discussion.
+
+\quotedpaper{Figure 10 summarizes the interventions for both paths. We did not evaluate any of them; each follows from a contrast observed in RQ1--RQ3 and would need to be tested.
+
+By default, agents should not submit optimizations that the maintainers did not request, because such PRs depend on a maintainer who did not ask for the change. We cannot test this suggestion, since 82.8\% of the PRs are not linked to an issue and our data do not record which optimizations were requested.
+
+RQ4 Takeaway: Benchmarks are not required for every performance PR.
+
+A numeric claim is not the same as checkable evidence. Only 24 of the 1{,}183 PRs (2.0\%) provide materials that the model labels as sufficient.}
+\end{revresponse}
+
+\begin{concludingresponse}[to Reviewer 1]
+Thank you for the comments on contribution, labels, procedures, and recommendations. We have clarified the submitted study above and will revise the manuscript as stated in each reply.
+\end{concludingresponse}
+
+%% =====================================================================
+\reviewer
+\begin{generalcomment}
+The reviewer asks for human validation of the semantic labels, early-interaction measures, covariate control, a power analysis, and a clearer statement of the study object.
+\end{generalcomment}
+\begin{revresponse}[Thank you for the comments on validation, analysis design, and scope.]
+We address each comment below.
+\end{revresponse}
+
+\begin{revcomment}[breakable]
+The biggest flaw to me is the asymmetric validation of LLM labels. The paper does do a human validation (Section 3.4) to check agreement on two labels: closure mechanism (e.g., was it closed?) and detection method (e.g., was it a performance PR?). The paper reports ``substantial agreement'' here. However my issue is that this assumes that if humans agree on the surface-level outcome (e.g., ``it was closed''), the LLM's interpretation of the semantic reason (e.g., ``it was closed due to a design veto'') is also validated. One of the biggest of the paper's contributions is the root causes of rejection (RQ3) and the evidence quality (RQ4). But this relies on labels like primary concern (functional vs.\ design) and having enough performance materials. However, these labels are not human-validated. If the LLM has a high error rate in finding ``design veto'' from ``correctness failure,'' the entire ``Root Cause'' analysis becomes basically a report on the LLM's own biases, not the behavior of the developers. I would therefore recommend another manual verification here too to check whether the reason actually matches what the LLM says it is, not just the outcome.
+\end{revcomment}
+\begin{revresponse}[We thank the reviewer for asking us to check the semantic labels against human judgment.]
+The submitted annotation covered the closure mechanism and the detection methods. The revision will add a human recheck of primary concern and material sufficiency, so that the RQ3 and RQ4 labels are compared with human reading of the same PR record. We will report that comparison with the findings that use those labels.
+
+\textbf{Modification in Section:} Section~3.4, RQ3, and RQ4. The recheck results will be added after the human labels are complete.
+\end{revresponse}
+
+\begin{revcomment}[breakable]
+In RQ2, the paper finds that ``Lifetime separates merged from closed PRs more clearly than size or evidence does.'' Then the paper notes that: ``Lifetime is partly a consequence of the outcome.'' This might be a selection bias issue. A PR that becomes a ``silent abandonment'' might sit for weeks before a bot closes it. Meanwhile, a PR that is an ``easy merge'' is probably merged within minutes by the author. By using lifetime as a feature to describe the ``path'' to an outcome, the paper essentially looks at the speed of the decision instead of characteristics of the code. The ``fast path'' is defined by its outcome, and the outcome is determined by its speed. It's a bit odd to use a variable to categorize the data when that variable is a proxy for the outcome. I would recommend looking at other metrics that can be measured at the initial PR, like (Time-to-First-Review, number of comments within the first \(X\) hours, number of commits made within the first \(X\) hours, size at creation, etc.). Then instead of saying ``Merged PRs have a short lifetime,'' we could say: ``PRs with a high density of early interaction (comments/commits) have a higher probability of being merged than abandoned.''
+\end{revcomment}
+\begin{revresponse}[We thank the reviewer for asking us to measure early interaction from the timeline.]
+The submitted paper already states that lifetime is partly a consequence of the outcome. The revision will add measures that can be taken from the early PR record, including time to first review and the number of comments and commits in the first hours after creation, together with size at creation. Those measures will be reported with the merge and closure outcomes.
+
+\textbf{Modification in Section:} RQ2 and RQ4. The new early-interaction counts will be added after they are computed from the existing timeline.
+\end{revresponse}
+
+\begin{revcomment}[breakable]
+The paper relies a lot on descriptive statistics (percentages and medians). I would have expected more statistical tests for an EMSE paper. I understand that we cannot directly compare agents (Codex vs.\ Devin) because repository, task type, and patch size confound the results. However, the paper could have tried to use things like a Logistic Regression to control for the covariates instead of describing the differences. Saying that ``merge rates vary widely'' without trying to control for repo size, developer experience, or task complexity leaves the agent variable as a black box that can absorb the variance of the other factors.
+\end{revcomment}
+\begin{revresponse}[We thank the reviewer for asking us to control for the covariates that the GitHub record can support.]
+The submitted paper reports agent merge rates descriptively and does not rank the agents. The revision will add a logistic regression of merge on the covariates available in the collected record, including task type, change size, and repository, and will report the agent coefficients with those controls. Factors that the payload does not record, such as developer experience, will be named as unobserved.
+
+\textbf{Modification in Section:} RQ1 and the Discussion. The regression table will be added after the model is fitted.
+\end{revresponse}
+
+\begin{revcomment}[breakable]
+There are some other statistical issues. The paper finds that a second human does not significantly impact the merge rate (\(p=0.37\)). But not power analysis is done. Given the small samples, it is possible that this non-significance is just due to sample size (low power / Type II error). I would have expected some power analysis to determine whether the statistical analyses that are done actually have the power needed to provide answers.
+\end{revcomment}
+\begin{revresponse}[We thank the reviewer for asking us to report the power of the second-human comparison.]
+The submitted paper compares the merge rates of PRs with one human and PRs with at least two humans and reports \(p=0.37\). The revision will add a power analysis for that comparison and will state what difference the available sample can detect.
+
+\textbf{Modification in Section:} RQ4 and the statistical-analysis paragraph in Section~3. The power figures will be added after the calculation is complete.
+\end{revresponse}
+
+\begin{revcomment}[breakable]
+The paper has the title ``Agent-Authored Performance Pull Requests.'' but the paper explicitly states that ``We do not execute the patches, and we do not treat a merge as evidence that a change makes the code faster.'' This makes the paper more about performance ``claims'' of performance than actual performance. The study basically measures the ``social acceptance'' of a claim, not the performance optimization it brings. If an agent makes a PR claiming a 50\% speedup, and it's merged without looking at a benchmark, the ``performance'' might not actually be improved, even if the code is merged. The paper mixes the intent of the PR with the actual result. I would recommend making that very clear from the start, or adding experiments that actually look at the end performance of the PRs.
+\end{revcomment}
+\begin{revresponse}[We thank the reviewer for asking us to keep the study object explicit.]
+The unit of analysis is an agent-authored performance PR: a pull request whose stated purpose is a runtime, build, or resource improvement. The study examines how those PRs are reviewed and resolved on GitHub. It does not execute the patches, and it does not re-measure the claimed speed-ups. A merge records that someone with merge rights accepted the change. It does not record that the change made the code faster.
+
+The title names the corpus. The introduction and the scope statement name the question asked of that corpus: how maintainers and authors handle a performance-oriented change after the agent opens the PR. The materials label asks whether the PR record contains material that a reviewer could use to check the claim. It does not ask whether the claim is true under a profiler.
+
+A PR that claims a speed-up and is merged without a benchmark can therefore be a successful GitHub outcome and still leave the performance claim unchecked. The submitted paper already reports that pattern: 528 of the 694 merges are labeled low-friction, 460 merges have no formal review, and 24 of the 1{,}183 PRs provide materials labeled sufficient. Those findings describe review and resolution. They do not describe measured end performance.
+
+We keep the study inside that scope. The revised title and opening will state that the paper studies how performance claims in agent-authored PRs are reviewed and resolved.
+
+\textbf{Modification in Section:} Title, Abstract, and Introduction.
+
+\quotedpaper{We did not execute the patches, and we do not treat a merge as evidence that a change makes the code faster.
+
+Scope. We do not execute the patches or re-measure the claimed speed-ups. The study examines how agent-authored performance PRs are reviewed and resolved on GitHub; whether a claimed speed-up can be reproduced under a profiler is outside its scope.
+
+The study examines the public review process that performance-oriented agent PRs go through. It does not measure the performance of the changes. We did not execute the patches, so we cannot confirm that a merged change makes the code faster, or that a closed change would not have done so. A performance PR is a PR classified as performance-related. The classification reflects what the PR sets out to do and is independent of any measured speed-up.}
+\end{revresponse}
+
+\begin{concludingresponse}[to Reviewer 2]
+Thank you for the comments on label validation, early interaction, statistical control, power, and the study object. We have clarified the scope above and will add the planned checks and analyses in the revision.
+\end{concludingresponse}
+
+%% =====================================================================
+\reviewer
+\begin{generalcomment}
+The reviewer asks for validation of the model labels, clearer definitions of the outcome categories, a more complete analysis design, and a tighter presentation.
+\end{generalcomment}
+\begin{revresponse}[Thank you for the comments on validity, definitions, analysis design, and presentation.]
+We address each comment below.
+\end{revresponse}
+
+\begin{revcomment}[breakable]
+My first concern is regarding the validity of the findings. As mentioned in Section 3, the paper employs merely one single LLM, deepseek-v4-pro, to label the 1{,}177 PRs, and then conducts the subsequent analysis based on the labeling results. As a common consensus in the research community, LLMs are not perfect and may introduce various biases and errors. Therefore, it is crucial to validate the labeling results. Although the paper conducts a small-scale manual validation as mentioned in Section 3.4, it states that the manual annotation is not used to compare with the LLM labeling results (Page 16, line 1--8). This is a confusing and strange practice. By the way, the defensive writing style exhibited here raises concerns regarding the AI abuse during the paper writing process.
+\end{revcomment}
+\begin{revresponse}[We thank the reviewer for asking us to compare the human annotations with the model labels.]
+The submitted paper used the human annotation to check whether the closure mechanism and detection-method labels can be applied consistently. The revision will compare those annotations with the model labels and will report the agreement. We will also revise the passages that discuss this annotation so that the comparison is stated directly.
+
+\textbf{Modification in Section:} Section~3.4, Discussion, and Threats to Validity. The agreement figures will be added after the comparison is complete.
+\end{revresponse}
+
+\begin{revcomment}[breakable]
+Secondly, the proposed categorization and definition are also problematic and lack sufficient justification. For example, the paper introduces two new notions named ``low-friction merge'' and ``\texttt{fast\_merge}.'' However, as admitted by the paper, ``The system prompt does not give an operational definition of fast merge; the model infers its meaning from the field name and from the six gold exemplars.'' These notions do not have a clear definition, and it is unclear how they are used in practice. In addition, the paper categorizes the PR closure into four types, i.e., ``real rejection,'' ``silent abandonment,'' ``other process,'' and ``unclear.'' What is the definition of ``other process''? This is a vague and ambiguous term.
+\end{revcomment}
+\begin{revresponse}[We thank the reviewer for asking us to define the merged-side and closed-side labels.]
+A low-friction merge is a merged PR whose \texttt{fast\_merge} label is true. In the submitted study, that label is a model judgment. The submitted prompt does not give a lifetime or comment-count threshold, and the paper reports those GitHub measures separately. The intended operational reading of the same construct is a merge without a review-driven repair cycle: the PR is merged, no review has state \texttt{CHANGES\_REQUESTED}, no human blocking objection required a revision, and the merge did not follow a revision made to satisfy review. Non-blocking comments, approvals, and auto-merge may still be present. A closed PR has \texttt{fast\_merge = false}.
+
+On the closed side, every closed PR receives exactly one mechanism.
+\begin{itemize}
+\item Real rejection: a human maintainer or reviewer turned the change down on technical grounds, and the PR then closed without that objection being resolved and accepted. Technical grounds include correctness, design or approach, tests, human-required CI quality, missing performance evidence, or a performance regression. A \texttt{CHANGES\_REQUESTED} review followed by closure without later approval is a real rejection.
+\item Silent abandonment: the PR ends without a human technical veto and without an other-process disposition. This includes an author or delegator close, a draft or not-ready close, a stale or inactivity-bot close, and a close with no human review engagement.
+\item Other process: the recorded close is a workflow disposition rather than a technical verdict or a silent death. In the submitted study, each closed PR is assigned to one mechanism by grouping the outcome reason returned by the model. The other-process cell covers dispositions such as a superseded or replaced PR, a duplicate, a change already fixed upstream, an unintended or accidental PR that was withdrawn, a PR closed in favor of another solution, and a change merged manually outside the PR. If a human also issued an explicit technical veto and that veto is the stated reason for closing, the mechanism is real rejection.
+\item Unclear: the visible signals conflict and none of the three mechanisms above can be applied. A missing close actor or a missing free-text close reason is not by itself a reason to choose unclear.
+\end{itemize}
+
+In the submitted paper, the four closed-side counts are 273 silent abandonment, 154 real rejection, 26 other process, and 36 unclear. Those four categories are mutually exclusive and sum to the 489 closed PRs. The revised manuscript will add these definitions.
+
+\textbf{Modification in Section:} Section~1 and Section~3.
+
+\quotedpaper{A real rejection is a closure that follows a blocking review, a CHANGES REQUESTED decision, or an explicit technical or design veto. Silent abandonment is a closure without any blocking human signal: the author closes or leaves the PR, the PR is closed without review activity or after a long period of inactivity, or a bot closes it when it expires. The remaining closures fall into other process or unclear.
+
+Of the 489 closed PRs, 273 (55.8\%) are silent abandonment, 154 (31.5\%) are real rejections, 26 (5.3\%) were closed through other processes, and 36 (7.4\%) are unclear. These four categories are mutually exclusive and together cover all closures.}
+\end{revresponse}
+
+\begin{revcomment}[breakable]
+Another major concern is regarding the analysis design. The study demonstrates that agent-authored performance PRs frequently receive limited review and lack performance evidence. However, it remains unclear whether these phenomena are specific to coding agents and performance PRs or are general phenomena that also occur in human-authored PRs. In particular, it is crucial to compare the agent-authored PRs with human-authored PRs to draw a more convincing conclusion. Besides, the paper's analysis, I am afraid, is not comprehensive and in-depth enough. There exist many other factors that may affect the PR review and closure, such as the PR size, repository governance policies, the reviewers' preferences, and so on. The paper omits these factors and merely reports the closure distribution.
+\end{revcomment}
+\begin{revresponse}[We thank the reviewer for asking us to keep the analysis design and the observed factors explicit.]
+The corpus contains 1{,}183 agent-authored performance PRs. The findings on limited review, self-merge, silent closure, and scarce performance materials describe this corpus. A human baseline would be a separate comparison. The submitted study instead unpacks the path to merge or closure inside the agent-authored performance set, after Opu et al.\ had already compared that set with other agent-authored PRs on merge and close rates.
+
+The analysis already includes several factors that the GitHub record can support. Patch size is reported as churn: merged and closed PRs have median changes of 143 and 170 lines, and PRs with more than 10{,}000 changed lines still merge. Lifetime, comment volume, formal review, linked issues, the number of participating humans, and self-merges are reported separately from the closure distribution. Agent-level merge rates are reported descriptively and are not read as a ranking of models.
+
+Repository governance policies and individual reviewer preferences are not recorded as structured fields in the collected GitHub payload. The study therefore reports the review and closure signals that are visible on the PR. The revised manuscript will state this analysis design and the observed factors more directly, and it will keep the conclusions on the agent-authored performance corpus.
+
+\textbf{Modification in Section:} Introduction, RQ1, and the Discussion.
+
+\quotedpaper{We analyze 1{,}183 agent-authored performance PRs from 418 open-source repositories, opened by five agents.
+
+Churn differs far less (median 143 versus 170 lines), and even PRs with more than 10{,}000 changed lines merge at 61.2\% (30/49).
+
+The merge rates of OpenAI Codex and Devin differ by more than a factor of two (73.1\% vs.\ 32.9\%). We do not attribute this gap to the underlying models. The agents are used in different repositories, on different kinds of tasks, and with patches of different sizes.}
+\end{revresponse}
+
+\begin{revcomment}[breakable]
+In addition, the presentation of this paper is problematic. It is hard to follow the paper's logic, as most of the parts are verbose and lack clear logical flow. The figure, like Figure 2, is not informative enough. Moreover, it is difficult for the readers to quickly grasp the key findings of this paper, which are the core parts of an empirical study in my opinion.
+\end{revcomment}
+\begin{revresponse}[We thank the reviewer for asking us to make the findings easier to follow.]
+The revision will compress the longer passages, place the key finding at the start of each research question, and redraw Figure~2 so that the outcome paths are readable from the figure itself.
+
+\textbf{Modification in Section:} the full manuscript, with Figure~2 redrawn.
+\end{revresponse}
+
+\begin{concludingresponse}[to Reviewer 3]
+Thank you for the comments on validity, definitions, analysis design, and presentation. We have defined the outcome labels above and will complete the remaining checks and revisions in the manuscript.
+\end{concludingresponse}
 
 \end{document}
